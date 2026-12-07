@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Katalog Baca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <nav class="navbar sm:navbar-expand bg-1 fg-2">
+        <div class="container ">
+            <a class="navbar-brand fw-bold" href="#">Katalog Baca</a>
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body md:justify-content-end">
+                    <div class="nav nav-underline gap-5">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="tentang.html">Tentang</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="katalog.html">Katalog</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="favorit.html">Favorit</a>
+                        </li>
+                    </div>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+    <section class="py-5 container d-flex align-items-center dvh-100">
+        <div class="row align-items-center g-5 min-w-50">
+            <div class="col-12 md:col-6">
+                <h1 class="display-5 fw-bold mb-3">Temukan Cerita, Perluas Wawasan.</h1>
+                <p class="lead text-muted mb-4">
+                    Setiap buku memiliki cerita dan pengetahuan yang menunggu untuk ditemukan. Jelajahi ribuan koleksi
+                    buku Indonesia dan temukan bacaan yang sesuai dengan minatmu bersama Katalog Baca.
+                </p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="katalog.html" class="btn btn-primary btn-lg px-4">Jelajahi Katalog</a>
+                    <a href="tentang.html" class="btn btn-outline-secondary btn-lg px-4">Pelajari Lebih Lanjut</a>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-6 text-end">
+                <img src="https://placehold.co/600x400" class="img-fluid rounded shadow" alt="Gambar Hero">
+            </div>
+        </div>
+    </section>
+    <section class="py-5 container align-items-center">
+        <h1>Rekomendasi Buku untukmu</h1>
+        <p>pilihan buku yang mungkin kamu suka</p>
+        <div id="book-container" class="d-flex flex-nowrap overflow-x-auto gap-3 pb-3">
+
+            <div class="card flex-shrink-0" style="width: 200px;">
+                <img src="https://placehold.co/450x650" class="card-img-top" alt="Gambar Buku 1">
+                <div class="card-body">
+                    <h5 class="card-title">Judul Buku 1</h5>
+                    <p class="card-text">Deskripsi singkat tentang buku 1.</p>
+                </div>
+            </div>
+
+            <div class="card flex-shrink-0" style="width: 200px;">
+                <img src="https://placehold.co/450x650" class="card-img-top" alt="Gambar Buku 2">
+                <div class="card-body">
+                    <h5 class="card-title">Judul Buku 2</h5>
+                    <p class="card-text">Deskripsi singkat tentang buku 2.</p>
+                </div>
+            </div>
+
+            <div class="card flex-shrink-0" style="width: 200px;">
+                <img src="https://placehold.co/450x650" class="card-img-top" alt="Gambar Buku 3">
+                <div class="card-body">
+                    <h5 class="card-title">Judul Buku 3</h5>
+                    <p class="card-text">Deskripsi singkat tentang buku 3.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5">
+        <h1 class="display-5 fw-bold mb-3">Statistik Katalog Baca</h1>
+        <div class="row g-3 mb-5">
+            <div class="col-12 md:col-4">
+                <div class="card border-0 shadow-sm p-3 h-100">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary-subtle text-primary rounded-3 p-3">
+                            <i class="bi bi-book fs-3"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">3.187</h3>
+                            <p class="text-secondary mb-0">Total Buku Tersedia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-4">
+                <div class="card border-0 shadow-sm p-3 h-100">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success-subtle text-success rounded-3 p-3">
+                            <i class="bi bi-people fs-3"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">1.601</h3>
+                            <p class="text-secondary mb-0">Total Penulis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-4">
+                <div class="card border-0 shadow-sm p-3 h-100">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-warning-subtle text-warning rounded-3 p-3">
+                            <i class="bi bi-grid fs-3"></i>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-0">18</h3>
+                            <p class="text-secondary mb-0">Total Kategori</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
