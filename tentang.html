@@ -1,96 +1,175 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Katalog Baca</title>
+    <meta name="description" content="Kenali Katalog Baca, ruang sederhana untuk menjelajahi buku Indonesia dan menyimpan bacaan favorit.">
+    <meta name="theme-color" content="#f6f6f2">
+    <title>Tentang — Katalog Baca</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <nav class="navbar sm:navbar-expand bg-1 fg-2">
-        <div class="container ">
-            <a class="navbar-brand" href="#">Katalog Baca</a>
-            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
-                data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" aria-hidden="true"></span>
-            </button>
-            <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
-                <div class="drawer-header">
-                    <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                </div>
-                <div class="drawer-body md:justify-content-end">
-                    <div class="nav navbar-nav nav-underline gap-5">
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="tentang.html" aria-current="page">Tentang</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="katalog.html">Katalog</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="favorit.html">Favorit</a>
-                        </li>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+    <header class="site-header">
+        <nav class="navbar md:navbar-expand" aria-label="Navigasi utama">
+            <div class="container">
+                <a class="navbar-brand site-brand" href="index.html">
+                    <i class="bi bi-book-half brand-icon" aria-hidden="true"></i>
+                    <span>Katalog Baca</span>
+                </a>
+
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                    data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Buka menu navigasi">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                </button>
+
+                <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                    <div class="drawer-header">
+                        <h2 class="drawer-title" id="navbarDrawerLabel">Menu</h2>
+                        <button type="button" class="btn-icon drawer-close" data-bs-dismiss="drawer" aria-label="Tutup menu">
+                            <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="drawer-body md:justify-content-end">
+                        <ul class="nav navbar-nav site-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Beranda</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="katalog.html">Katalog</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="favorit.html">Favorit</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="tentang.html" aria-current="page">Tentang</a>
+                            </li>
+                        </ul>
+                    </div>
+                </dialog>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <div class="page-head container">
+            <p class="eyebrow">Tentang</p>
+            <h1>Ruang sederhana untuk menemukan bacaan.</h1>
+            <p class="page-desc">
+                Katalog Baca hadir untuk membantu siapa saja menjelajahi buku Indonesia tanpa tampilan yang
+                berlebihan. Fokusnya satu: memudahkan kamu menemukan informasi buku dan menyimpan bacaan favorit.
+            </p>
+        </div>
+
+        <section class="section" aria-labelledby="cerita-title">
+            <div class="container">
+                <div class="about-grid">
+                    <article class="about-card">
+                        <h2 id="cerita-title">Mengapa Katalog Baca dibuat?</h2>
+                        <p>
+                            Informasi buku sering tersebar di banyak tempat. Mencari judul, penulis, penerbit,
+                            dan kategori bisa memakan waktu. Katalog Baca mengumpulkan informasi itu dalam satu
+                            halaman yang ringan, jelas, dan mudah digunakan.
+                        </p>
+                    </article>
+
+                    <div class="about-stack">
+                        <article class="about-card">
+                            <h2>Visi</h2>
+                            <p>
+                                Menjadi ruang eksplorasi buku yang memudahkan masyarakat menemukan informasi
+                                dan memperluas wawasan melalui literasi digital.
+                            </p>
+                        </article>
+                        <article class="about-card">
+                            <h2>Misi</h2>
+                            <p>
+                                Menyediakan katalog yang informatif, pencarian yang praktis, dan pengalaman
+                                menjelajah yang nyaman di berbagai perangkat.
+                            </p>
+                        </article>
                     </div>
                 </div>
-            </dialog>
-        </div>
-    </nav>
-    <section class="py-5 container d-flex align-items-center dvh-100">
-        <div class="row align-items-center g-5 min-w-50">
-            <div class="col-12 md:col-6">
-                <h1 class="display-5 fw-bold mb-3">Mengenal Katalog Baca lebih dekat</h1>
-                <p class="lead text-muted mb-4">
-                    Katalog Baca hadir sebagai ruang digital untuk menjelajahi dunia literasi. Kami percaya bahwa akses
-                    terhadap informasi buku dapat membantu setiap orang menemukan pengetahuan, inspirasi, dan perspektif
-                    baru.
-                </p>
             </div>
+        </section>
 
-            <div class="col-12 md:col-6 text-end">
-                <img src="https://placehold.co/600x400" class="img-fluid rounded shadow" alt="Gambar Hero">
-            </div>
-        </div>
-    </section>
-    <section>
-        <div class="container py-5 row row-cols-1 md:row-cols-2 g-4">
-            <div>
-                <h2>Mengapa Katalog Baca Dibuat?</h2>
-                <p>Di tengah banyaknya pilihan buku yang tersedia, menemukan bacaan yang sesuai dengan minat terkadang
-                    membutuhkan waktu dan usaha.
-                    Informasi mengenai judul, penulis, penerbit, dan kategori buku sering kali ditemukan melalui
-                    berbagai sumber yang berbeda.
-                    BukuRuang dikembangkan untuk menghadirkan pengalaman eksplorasi buku dalam satu platform yang
-                    sederhana, informatif, dan mudah digunakan.</p>
-            </div>
-            <div>
-                <div>
-                    <h2>Visi</h2>
-                    <p>Menjadi platform eksplorasi buku yang memudahkan masyarakat menemukan informasi dan memperluas
-                        wawasan melalui literasi digital.</p>
+        <section class="section" aria-labelledby="prinsip-title">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2 id="prinsip-title">Prinsip kami</h2>
+                        <p class="section-desc">Tiga hal yang menjadi dasar pengalaman di Katalog Baca.</p>
+                    </div>
                 </div>
-                <div>
-                    <h2>Misi</h2>
-                    <p>Menyediakan katalog buku informatif, fitur pencarian praktis, dan pengalaman eksplorasi yang
-                        mudah diakses.</p>
+
+                <div class="values-grid">
+                    <article class="value-card">
+                        <i class="bi bi-layout-text-window-reverse value-icon" aria-hidden="true"></i>
+                        <h3>Sederhana</h3>
+                        <p>Tampilan bersih tanpa distraksi agar kamu bisa fokus pada buku.</p>
+                    </article>
+                    <article class="value-card">
+                        <i class="bi bi-info-circle value-icon" aria-hidden="true"></i>
+                        <h3>Informatif</h3>
+                        <p>Judul, penulis, penerbit, tahun, ISBN, dan kategori tersedia dalam satu tempat.</p>
+                    </article>
+                    <article class="value-card">
+                        <i class="bi bi-universal-access value-icon" aria-hidden="true"></i>
+                        <h3>Mudah diakses</h3>
+                        <p>Struktur yang semantik, navigasi keyboard, dan teks yang mudah dibaca.</p>
+                    </article>
                 </div>
             </div>
+        </section>
+
+        <section class="section" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta-box">
+                    <div>
+                        <h2 id="cta-title">Siap menemukan bacaan berikutnya?</h2>
+                        <p>Mulai dari pencarian sederhana, lalu simpan buku yang menarik perhatianmu.</p>
+                    </div>
+                    <a href="katalog.html" class="btn-solid theme-primary">
+                        Jelajahi katalog
+                        <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a class="footer-brand" href="index.html">
+                    <i class="bi bi-book-half" aria-hidden="true"></i>
+                    <span>Katalog Baca</span>
+                </a>
+                <p class="footer-note">Ruang sederhana untuk menemukan bacaan.</p>
+            </div>
+            <nav aria-label="Navigasi footer">
+                <ul class="footer-nav list-unstyled">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                    <li><a href="favorit.html">Favorit</a></li>
+                    <li><a href="tentang.html">Tentang</a></li>
+                </ul>
+            </nav>
         </div>
-    </section>
-    <section>
-        <div class="container text-center py-5">
-            <h3>Temukan Buku yang Sesuai dengan Minatmu.</h3>
-            <a href="/katalog.html" class="btn btn-primary btn-lg px-4">Jelajahi Katalog</a>
-        </div>
-    </section>
+    </footer>
+
+    <div id="notifikasi" class="notif-container" aria-live="polite"></div>
+
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
         crossorigin="anonymous"></script>
+    <script src="js/common.js"></script>
 </body>
 
 </html>

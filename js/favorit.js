@@ -1,41 +1,93 @@
-const favoritContainer = document.querySelector('#favorit-container')
+const favoritContainer = document.querySelector('#favorit-container');
+const favoritJumlah = document.querySelector('#favorit-jumlah');
+const favoritPeringatan = document.querySelector('#favorit-peringatan');
 
-function getFavorit() {
-    const data = localStorage.getItem('favorit');
-    return data ? JSON.parse(data) : [];
+let daftarFavorit = [];
+
+function tampilkanPeringatan(pesan, tipe) {
+    const jenis = tipe === 'danger' ? 'danger' : 'warning';
+    const ikon = jenis === 'danger' ? 'bi-exclamation-circle' : 'bi-exclamation-triangle';
+
+    favoritPeringatan.innerHTML =
+        '<div class="alert theme-' + jenis + '" role="alert">' +
+            '<i class="bi ' + ikon + '" aria-hidden="true"></i>' +
+            '<span>' + KB.escapeHTML(pesan) + '</span>' +
+        '</div>';
 }
 
-function renderFavorit(books) {
-    favoritContainer.innerHTML = "";
+function renderDaftarFavorit() {
+    favoritContainer.setAttribute('aria-busy', 'false');
 
-    if (books.length === 0) {
-        favoritContainer.innerHTML = `
-            <div class="col-12">
-                <p class="text-muted">
-                    Belum ada buku favorit. <a href="katalog.html">Cari buku di katalog</a> lalu simpan dari halaman detail.
-                </p>
-            </div>
-        `;
+    if (daftarFavorit.length === 0) {
+        favoritContainer.innerHTML = KB.buatState({
+            ikon: 'bi-heart',
+            judul: 'Belum ada buku favorit',
+            pesan: 'Jelajahi katalog dan simpan buku yang ingin kamu baca atau temukan lagi nanti.',
+            aksi:
+                '<div class="state-actions">' +
+                    '<a class="btn-solid theme-primary" href="katalog.html">Jelajahi katalog</a>' +
+                '</div>'
+        });
+        favoritJumlah.textContent = '0 buku tersimpan di favorit.';
         return;
     }
 
-    books.forEach(book => {
-        const bookElement = document.createElement("div");
-        bookElement.classList.add("col");
-        bookElement.innerHTML = `
-            <div class="card h-100">
-                <img src="${book.coverUrl}" class="card-img-top" alt="${book.title}" loading="lazy">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">${book.title}</h5>
-                    <p class="card-text text-muted">${book.authors.join(', ')}</p>
-                    <a href="detail.html?id=${book.id}" class="btn-solid theme-primary mx-auto mt-auto">Lihat Detail</a>
-                </div>
-            </div>
-        `;
-        favoritContainer.appendChild(bookElement);
-    });
+    favoritContainer.innerHTML = daftarFavorit
+        .map(function (buku) {
+            return KB.buatKartuBuku(buku, { level: 2, hapus: true });
+        })
+        .join('');
+    favoritJumlah.textContent = KB.formatAngka(daftarFavorit.length) + ' buku tersimpan di favorit.';
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    renderFavorit(getFavorit());
+function muatFavorit() {
+    KB.tampilkanSkeletonKartu(favoritContainer, 4);
+    favoritJumlah.textContent = 'Memuat favorit...';
+
+    const hasil = KB.bacaFavorit();
+
+    if (!hasil.tersedia) {
+        favoritContainer.innerHTML = KB.buatState({
+            error: true,
+            ikon: 'bi-hdd-stack',
+            judul: 'Favorit tidak dapat dibuka',
+            pesan: hasil.masalah,
+            aksi:
+                '<div class="state-actions">' +
+                    '<a class="btn-outline theme-secondary" href="katalog.html">Kembali ke katalog</a>' +
+                '</div>'
+        });
+        favoritContainer.setAttribute('aria-busy', 'false');
+        favoritJumlah.textContent = 'Favorit tidak dapat dimuat.';
+        return;
+    }
+
+    if (hasil.masalah) {
+        tampilkanPeringatan(hasil.masalah, 'warning');
+    }
+
+    daftarFavorit = hasil.data;
+    renderDaftarFavorit();
+}
+
+favoritContainer.addEventListener('click', function (event) {
+    const tombolHapus = event.target.closest('[data-hapus-id]');
+    if (!tombolHapus) return;
+
+    const id = tombolHapus.getAttribute('data-hapus-id');
+    const buku = daftarFavorit.find(function (item) { return item.id === id; });
+    if (!buku) return;
+
+    const hasil = KB.hapusFavorit(id);
+    if (!hasil.ok) {
+        KB.tampilkanNotifikasi(hasil.pesan || 'Buku gagal dihapus dari favorit.', 'danger');
+        return;
+    }
+
+    daftarFavorit = hasil.data;
+    renderDaftarFavorit();
+    KB.tampilkanNotifikasi('"' + buku.title + '" dihapus dari favorit.', 'success');
+    favoritJumlah.focus({ preventScroll: true });
 });
+
+muatFavorit();

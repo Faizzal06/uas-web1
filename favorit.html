@@ -1,59 +1,118 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Katalog Baca</title>
+    <meta name="description" content="Daftar buku favorit yang kamu simpan dari Katalog Baca.">
+    <meta name="theme-color" content="#f6f6f2">
+    <title>Favorit — Katalog Baca</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <nav class="navbar sm:navbar-expand bg-1 fg-2">
-        <div class="container ">
-            <a class="navbar-brand" href="#">Katalog Baca</a>
-            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
-                data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon" aria-hidden="true"></span>
-            </button>
-            <dialog class="drawer drawer-end" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
-                <div class="drawer-header">
-                    <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                </div>
-                <div class="drawer-body md:justify-content-end">
-                    <div class="nav navbar-nav nav-underline gap-5">
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="tentang.html">Tentang</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="katalog.html">Katalog</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="favorit.html" aria-current="page">Favorit</a>
-                        </li>
-                    </div>
-                </div>
-            </dialog>
-        </div>
-    </nav>
-    <section>
-        <div class="container text-center py-5">
-            <h1 class="display-5 fw-bold mb-3">Favorit</h1>
-            <p class="lead text-muted mb-4">
-                Buku-buku yang kamu simpan dari halaman detail
-            </p>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-            <div class="row row-cols-2 xl:row-cols-6 lg:row-cols-5 md:row-cols-4 g-4" id="favorit-container"></div>
+    <header class="site-header">
+        <nav class="navbar md:navbar-expand" aria-label="Navigasi utama">
+            <div class="container">
+                <a class="navbar-brand site-brand" href="index.html">
+                    <i class="bi bi-book-half brand-icon" aria-hidden="true"></i>
+                    <span>Katalog Baca</span>
+                </a>
+
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                    data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Buka menu navigasi">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                </button>
+
+                <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                    <div class="drawer-header">
+                        <h2 class="drawer-title" id="navbarDrawerLabel">Menu</h2>
+                        <button type="button" class="btn-icon drawer-close" data-bs-dismiss="drawer" aria-label="Tutup menu">
+                            <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="drawer-body md:justify-content-end">
+                        <ul class="nav navbar-nav site-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html">Beranda</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="katalog.html">Katalog</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="favorit.html" aria-current="page">Favorit</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="tentang.html">Tentang</a>
+                            </li>
+                        </ul>
+                    </div>
+                </dialog>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <div class="page-head container">
+            <p class="eyebrow">Koleksi pribadi</p>
+            <h1>Favorit</h1>
+            <p class="page-desc">
+                Buku-buku yang kamu simpan dari halaman detail. Kamu bisa menghapusnya langsung dari daftar ini.
+            </p>
         </div>
-    </section>
+
+        <section class="section" aria-label="Daftar buku favorit">
+            <div class="container">
+                <noscript>
+                    <div class="alert theme-warning" role="alert">
+                        Aktifkan JavaScript agar daftar favorit dapat ditampilkan.
+                    </div>
+                </noscript>
+
+                <div id="favorit-peringatan"></div>
+
+                <div class="result-bar">
+                    <p id="favorit-jumlah" class="result-count" role="status" aria-live="polite" tabindex="-1">
+                        Memuat favorit...
+                    </p>
+                </div>
+
+                <div id="favorit-container" class="book-grid" aria-busy="true"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a class="footer-brand" href="index.html">
+                    <i class="bi bi-book-half" aria-hidden="true"></i>
+                    <span>Katalog Baca</span>
+                </a>
+                <p class="footer-note">Ruang sederhana untuk menemukan bacaan.</p>
+            </div>
+            <nav aria-label="Navigasi footer">
+                <ul class="footer-nav list-unstyled">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="katalog.html">Katalog</a></li>
+                    <li><a href="favorit.html">Favorit</a></li>
+                    <li><a href="tentang.html">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <div id="notifikasi" class="notif-container" aria-live="polite"></div>
+
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
         crossorigin="anonymous"></script>
+    <script src="js/common.js"></script>
     <script src="js/favorit.js"></script>
 </body>
 
